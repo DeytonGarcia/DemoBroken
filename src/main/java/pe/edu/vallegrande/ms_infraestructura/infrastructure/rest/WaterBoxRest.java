@@ -29,7 +29,7 @@ public class WaterBoxRest {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<WaterBoxResponse> getById(@PathVariable Long id) {
+    public ResponseEntity<WaterBoxResponse> getById(@PathVariable String id) {
         return ResponseEntity.ok(waterBoxService.getById(id));
     }
 
@@ -39,18 +39,18 @@ public class WaterBoxRest {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<WaterBoxResponse> update(@PathVariable Long id, @Valid @RequestBody WaterBoxRequest request) {
+    public ResponseEntity<WaterBoxResponse> update(@PathVariable String id, @Valid @RequestBody WaterBoxRequest request) {
         return ResponseEntity.ok(waterBoxService.update(id, request));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
+    public ResponseEntity<Void> delete(@PathVariable String id) {
         waterBoxService.delete(id);
         return ResponseEntity.noContent().build();
     }
 
     @PatchMapping("/{id}/restore")
-    public ResponseEntity<WaterBoxResponse> restore(@PathVariable Long id) {
+    public ResponseEntity<WaterBoxResponse> restore(@PathVariable String id) {
         return ResponseEntity.ok(waterBoxService.restore(id));
     }
 }

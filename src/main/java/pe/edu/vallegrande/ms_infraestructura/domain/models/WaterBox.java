@@ -1,51 +1,46 @@
 package pe.edu.vallegrande.ms_infraestructura.domain.models;
 
-import jakarta.persistence.*;
 import lombok.*;
 import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
 import pe.edu.vallegrande.ms_infraestructura.domain.enums.BoxType;
 import pe.edu.vallegrande.ms_infraestructura.domain.enums.Status;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-@Entity
-@Table(name = "water_boxes")
+@Document(collection = "water_boxes")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@EntityListeners(AuditingEntityListener.class)
 public class WaterBox {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // Autoincremental
-    @Column(name = "id", updatable = false, nullable = false)
-    private Long id; // ID numérico
+    private String id; 
 
-    @Column(name = "organization_id", nullable = false)
-    private Long organizationId; // ID numérico
+    @Field("organization_id")
+    private Long organizationId; 
 
-    @Column(name = "box_code", nullable = false, unique = true, length = 50)
+    @Field("box_code")
     private String boxCode;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "box_type", nullable = false, length = 20)
+    @Field("box_type")
     private BoxType boxType;
 
-    @Column(name = "installation_date", nullable = false)
+    @Field("installation_date")
     private LocalDate installationDate;
 
-    // Referencia a la asignación actual (puede ser nula si no está asignada)
-    @Column(name = "current_assignment_id")
-    private Long currentAssignmentId; // ID numérico de la asignación
+    // Referencia a la asignación actual o uso a futuro
+    @Field("current_assignment_id")
+    private String currentAssignmentId; 
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "status", nullable = false, length = 10)
+    @Field("status")
     private Status status;
 
     @CreatedDate
-    @Column(name = "created_at", nullable = false, updatable = false)
+    @Field("created_at")
     private LocalDateTime createdAt;
 }

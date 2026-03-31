@@ -2,7 +2,6 @@ package pe.edu.vallegrande.ms_infraestructura.application.services.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import pe.edu.vallegrande.ms_infraestructura.application.services.IWaterBoxService;
 import pe.edu.vallegrande.ms_infraestructura.domain.enums.Status;
 import pe.edu.vallegrande.ms_infraestructura.domain.models.WaterBox;
@@ -23,7 +22,6 @@ public class WaterBoxService implements IWaterBoxService {
     private final WaterBoxRepository waterBoxRepository;
 
     @Override
-    @Transactional(readOnly = true)
     public List<WaterBoxResponse> getAllActive() {
         return waterBoxRepository.findByStatus(Status.ACTIVE).stream()
                 .map(this::toResponse)
@@ -31,7 +29,6 @@ public class WaterBoxService implements IWaterBoxService {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<WaterBoxResponse> getAllInactive() {
         return waterBoxRepository.findByStatus(Status.INACTIVE).stream()
                 .map(this::toResponse)
@@ -39,15 +36,13 @@ public class WaterBoxService implements IWaterBoxService {
     }
 
     @Override
-    @Transactional(readOnly = true)
-    public WaterBoxResponse getById(Long id) {
+    public WaterBoxResponse getById(String id) {
         WaterBox waterBox = waterBoxRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("WaterBox con ID " + id + " no encontrada."));
         return toResponse(waterBox);
     }
 
     @Override
-    @Transactional
     public WaterBoxResponse save(WaterBoxRequest request) {
         // Opcional: Validar si organizationId existe en un microservicio de organizaciones
         WaterBox waterBox = toEntity(request);
@@ -58,8 +53,7 @@ public class WaterBoxService implements IWaterBoxService {
     }
 
     @Override
-    @Transactional
-    public WaterBoxResponse update(Long id, WaterBoxRequest request) {
+    public WaterBoxResponse update(String id, WaterBoxRequest request) {
         WaterBox existingWaterBox = waterBoxRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("WaterBox con ID " + id + " no encontrada para actualizar."));
 
@@ -75,8 +69,7 @@ public class WaterBoxService implements IWaterBoxService {
     }
 
     @Override
-    @Transactional
-    public void delete(Long id) { // Soft delete
+    public void delete(String id) { // Soft delete
         WaterBox waterBox = waterBoxRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("WaterBox con ID " + id + " no encontrada para eliminación."));
 
@@ -98,8 +91,7 @@ public class WaterBoxService implements IWaterBoxService {
     }
 
     @Override
-    @Transactional
-    public WaterBoxResponse restore(Long id) { // Restore soft deleted
+    public WaterBoxResponse restore(String id) { // Restore soft deleted
         WaterBox waterBox = waterBoxRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("WaterBox con ID " + id + " no encontrada para restauración."));
 

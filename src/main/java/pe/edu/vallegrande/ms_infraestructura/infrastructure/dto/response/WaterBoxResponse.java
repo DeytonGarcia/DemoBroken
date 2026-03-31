@@ -13,12 +13,12 @@ import java.time.LocalDateTime;
 @Setter
 @Builder
 public class WaterBoxResponse {
-    private Long id;
+    private String id;
     private Long organizationId;
     private String boxCode;
     private BoxType boxType;
     private LocalDate installationDate;
-    private Long currentAssignmentId;
+    private String currentAssignmentId;
     private Status status;
     private LocalDateTime createdAt;
 }

@@ -27,5 +27,5 @@ public class WaterBoxRequest {
     @NotNull(message = "La fecha de instalación no puede ser nula.")
     private LocalDate installationDate;
 
-    private Long currentAssignmentId;
+    private String currentAssignmentId;
 }

@@ -1,0 +1,28 @@
+Get-Content : No se 
+encuentra la ruta de 
+acceso 'C:\Users\DeytonGarc
+iaAvalos\Downloads\vg-ms-in
+frastructure-jass\vg-ms-inf
+rastructure-develop\.mvn\wr
+apper\maven-wrapper.propert
+ies' porque no existe.
+En línea: 54 Carácter: 21
++ ... utionUrl = 
+(Get-Content -Raw "$scriptD
+ir/.mvn/wrapper/maven-wrapp
+er.p ...
++                 ~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo         
+     : ObjectNotFound: (C  
+  :\Users\Deyton...pper.   
+ properties:String) [Ge    
+t-Content], ItemNotFou    
+ndException
+    + FullyQualifiedErrorI 
+   d : PathNotFound,Micro  
+  soft.PowerShell.Comman   
+ ds.GetContentCommand
+ 
+Cannot start maven from wrapper  

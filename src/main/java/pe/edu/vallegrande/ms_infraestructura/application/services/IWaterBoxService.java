@@ -8,9 +8,9 @@ import java.util.List;
 public interface IWaterBoxService {
     List<WaterBoxResponse> getAllActive();
     List<WaterBoxResponse> getAllInactive();
-    WaterBoxResponse getById(Long id);
+    WaterBoxResponse getById(String id);
     WaterBoxResponse save(WaterBoxRequest request);
-    WaterBoxResponse update(Long id, WaterBoxRequest request);
-    void delete(Long id); // Soft delete
-    WaterBoxResponse restore(Long id); // Restore soft deleted
+    WaterBoxResponse update(String id, WaterBoxRequest request);
+    void delete(String id); // Soft delete
+    WaterBoxResponse restore(String id); // Restore soft deleted
 }

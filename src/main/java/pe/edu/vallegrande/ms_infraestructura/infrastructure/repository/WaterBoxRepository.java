@@ -1,6 +1,6 @@
 package pe.edu.vallegrande.ms_infraestructura.infrastructure.repository;
 
-import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 import pe.edu.vallegrande.ms_infraestructura.domain.enums.Status;
 import pe.edu.vallegrande.ms_infraestructura.domain.models.WaterBox;
@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface WaterBoxRepository extends JpaRepository<WaterBox, Long> {
+public interface WaterBoxRepository extends MongoRepository<WaterBox, String> {
     List<WaterBox> findByStatus(Status status);
-    Optional<WaterBox> findByCurrentAssignmentId(Long currentAssignmentId);
+    Optional<WaterBox> findByCurrentAssignmentId(String currentAssignmentId);
 }
